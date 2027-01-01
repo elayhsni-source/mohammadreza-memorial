@@ -4,127 +4,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محمدرضا شیرمحمدی | یادبود</title>
+<meta name="theme-color" content="#080808">
+<title>محمدرضا شیرمحمدی | یادگاری از عشق</title>
 
 <style>
-* {
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#080808;
+  --panel:#11100e;
+  --gold:#c5a45b;
+  --gold-light:#e5cc8d;
+  --white:#f5f0e7;
+  --muted:#aaa39a;
 }
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
 
 body {
-  margin: 0;
-  background: #101010;
-  color: #eee8dc;
-  font-family: Tahoma, Arial, sans-serif;
-  line-height: 2.2;
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Vazirmatn',sans-serif;
+  line-height:2;
 }
+
+button { font-family:inherit; }
+
+a { color:inherit; text-decoration:none; }
 
 header {
-  text-align: center;
-  padding: 45px 18px 30px;
+  position:absolute;
+  top:0;
+  width:100%;
+  z-index:5;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.portrait {
-  width: min(78%, 330px);
-  height: auto;
-  max-height: 440px;
-  object-fit: cover;
-  border: 3px solid #c5a45e;
-  padding: 6px;
-  border-radius: 5px;
-  box-shadow: 0 0 28px #c5a45e30;
+.logo {
+  color:var(--gold-light);
+  font-size:14px;
+  letter-spacing:2px;
 }
 
-h1 {
-  color: #d7b76c;
-  font-size: 28px;
-  margin: 22px 0 4px;
+.menu {
+  color:#d5c9b0;
+  font-size:13px;
+  cursor:pointer;
 }
 
-.subtitle {
-  color: #c9b991;
-  font-size: 15px;
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  padding:90px 20px 55px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at center, #272016 0%, #11100e 38%, #080808 78%);
 }
 
-hr {
-  width: 75px;
-  border: 0;
-  border-top: 1px solid #b99a5b;
-  margin: 25px auto;
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,transparent 65%,#080808 100%);
 }
 
-section {
-  max-width: 850px;
-  margin: auto;
-  padding: 28px 22px;
+.hero-content {
+  position:relative;
+  z-index:1;
+  width:min(100%,720px);
+  animation:fade 1.5s ease;
 }
 
-h2 {
-  color: #d7b76c;
-  font-size: 22px;
-  margin-bottom: 15px;
+.portrait-wrap {
+  width:min(68vw,340px);
+  height:min(85vw,420px);
+  margin:0 auto 28px;
+  overflow:hidden;
+  border:1px solid rgba(197,164,91,.65);
+  box-shadow:0 0 55px rgba(197,164,91,.13);
+  position:relative;
 }
 
-p {
-  text-align: justify;
-  font-size: 15px;
-  color: #e1ddd5;
+.portrait-wrap img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.hero h1 {
+  font-size:clamp(34px,7vw,58px);
+  font-weight:500;
+  color:var(--gold-light);
+  margin:8px 0;
+  letter-spacing:1px;
+}
+
+.hero .subtitle {
+  color:#e7dfd1;
+  font-size:15px;
+  font-weight:300;
+  margin:12px auto;
+}
+
+.hero .date {
+  color:var(--gold);
+  font-size:13px;
+  margin-top:18px;
+}
+
+.gold-line {
+  width:65px;
+  height:1px;
+  background:var(--gold);
+  margin:20px auto;
+}
+
+.enter-text {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:32px;
+  animation:pulse 2.5s infinite;
+}
+
+main { padding:0 7%; }
+
+.section {
+  max-width:1100px;
+  margin:0 auto;
+  padding:85px 0;
+  display:none;
+  animation:fade .7s ease;
+}
+
+.section.active { display:block; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-heading h2 {
+  color:var(--gold-light);
+  font-size:27px;
+  font-weight:500;
+  margin:0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.back {
+  display:block;
+  margin:0 auto 35px;
+  border:1px solid #66532e;
+  color:var(--gold-light);
+  background:transparent;
+  padding:8px 20px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.bio {
+  max-width:800px;
+  margin:auto;
+  color:#ddd6ca;
+  font-size:15px;
+  line-height:2.5;
+}
+
+.bio h3 {
+  color:var(--gold);
+  font-size:18px;
+  font-weight:500;
+  margin-top:35px;
+}
+
+.bio p { margin:12px 0; }
+
+.bio .ending {
+  color:var(--gold-light);
+  text-align:center;
+  font-size:18px;
+  margin-top:45px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  max-width:760px;
+  margin:35px auto;
+}
+
+.card {
+  min-height:145px;
+  padding:25px 15px;
+  border:1px solid rgba(197,164,91,.3);
+  background:linear-gradient(145deg,#171511,#0c0b09);
+  text-align:center;
+  cursor:pointer;
+  transition:.35s;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+  background:#1b1811;
+}
+
+.card .symbol {
+  font-size:27px;
+  color:var(--gold);
+  margin-bottom:7px;
+}
+
+.card h3 {
+  color:var(--gold-light);
+  font-weight:500;
+  font-size:16px;
+  margin:0;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:11px;
+  margin:5px 0 0;
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
 }
 
-.gallery img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border: 1px solid #8e7546;
-  border-radius: 4px;
-  cursor: pointer;
+.gallery-item {
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#171511;
+  border:1px solid #29231a;
+  cursor:pointer;
+  position:relative;
 }
 
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #000e;
-  z-index: 10;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
+.gallery-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
 }
 
-.lightbox img {
-  max-width: 95%;
-  max-height: 85vh;
-  object-fit: contain;
-  border: 2px solid #c5a45e;
+.gallery-item:hover img {
+  transform:scale(1.06);
 }
 
-.close {
-  position: absolute;
-  top: 12px;
-  left: 20px;
-  color: white;
-  font-size: 36px;
-  cursor: pointer;
+.videos {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+
+.video-card {
+  background:#11100e;
+  border:1px solid rgba(197,164,91,.25);
+  padding:10px;
+}
+
+.video-card video {
+  display:block;
+  width:100%;
+  background:#000;
+  max-height:380px;
+}
+
+.video-card p {
+  color:var(--gold-light);
+  text-align:center;
+  font-size:13px;
+  margin:8px 0 0;
 }
 
 footer {
-  text-align: center;
-  color: #c5a45e;
-  padding: 35px 20px 50px;
-  font-size: 15px;
+  text-align:center;
+  border-top:1px solid #29231a;
+  padding:35px 15px;
+  color:#928675;
+  font-size:12px;
 }
 
-@media (max-width: 480px) {
-  h1 { font-size: 24px; }
-  section { padding: 22px 16px; }
-  .gallery { gap: 6px; }
-  p { font-size: 14px; }
+footer span { color:var(--gold); }
+
+.lightbox {
+  display:none;
+  position:fixed;
+  z-index:20;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  align-items:center;
+  justify-content:center;
+  padding:45px 15px;
+}
+
+.lightbox.show { display:flex; }
+
+.lightbox img {
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
+}
+
+.lightbox button {
+  position:absolute;
+  top:12px;
+  border:0;
+  background:transparent;
+  color:var(--gold-light);
+  font-size:35px;
+  cursor:pointer;
+}
+
+#closeLightbox { right:20px; }
+
+#prevPhoto { right:20px; top:50%; }
+
+#nextPhoto { left:20px; top:50%; }
+
+@keyframes fade {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes pulse {
+  0%,100% { opacity:.45; }
+  50% { opacity:1; }
+}
+
+@media(max-width:600px) {
+  header { padding:15px 20px; }
+  main { padding:0 16px; }
+  .section { padding:55px 0; }
+  .cards { gap:10px; }
+  .card { min-height:125px; padding:15px 8px; }
+  .gallery { gap:6px; }
+  .videos { grid-template-columns:1fr; }
+  .bio { font-size:14px; }
 }
 </style>
 </head>
@@ -132,199 +374,335 @@ footer {
 <body>
 
 <header>
-  <img class="portrait"
-       src="mohammadreza.jpg"
-       alt="محمدرضا شیرمحمدی">
-
-  <h1>محمدرضا شیرمحمدی</h1>
-  <div class="subtitle">مردی از جنس عشق، زندگی و آرزو</div>
-  <hr>
-  <div class="subtitle">یاد و خاطره‌ات همیشه در قلب ما زنده است</div>
+  <div class="logo">A LIFE TO REMEMBER</div>
+  <div class="menu" onclick="showHome()">صفحه اصلی</div>
 </header>
 
-<section>
-<h2>زندگی‌نامه</h2>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="portrait-wrap">
+      <img src="mohammadreza.jpg" alt="محمدرضا شیرمحمدی">
+    </div>
 
-<p>
-محمدرضا شیرمحمدی در تاریخ ۱۱ دی‌ماه ۱۳۷۱، ساعت ۹:۴۰ شب،
-در شهر مشهد به دنیا آمد.
-</p>
-
-<p>
-او از آن آدم‌هایی بود که حضورشان به جمع جان می‌داد.
-مهربان، شوخ‌طبع، پرانرژی و اجتماعی؛ بمب انرژی جمع و کسی
-که خیلی زود با آدم‌ها ارتباط می‌گرفت. خوش‌پوش بود و دوست
-داشت خاص باشد؛ در انتخاب لباس، سلیقه و سبک زندگی‌اش هم
-این ویژگی به چشم می‌آمد.
-</p>
-
-<p>
-محمدرضا انسانی اصول‌مدار و باوجدان بود. اخلاق و درستکاری
-برای او اهمیت زیادی داشت و تا جایی که در توانش بود،
-دست نیازمندان را می‌گرفت. خانواده برایش جایگاه ویژه‌ای
-داشت و عشق، وفاداری و دلسوزی از ویژگی‌های پررنگ شخصیتش بودند.
-</p>
-
-<p>
-او فقط شنونده دردودل آدم‌ها نبود؛ همدل و همراهشان بود.
-کسی که می‌شد با او حرف زد، از نگرانی‌ها گفت و مطمئن بود
-که در کنارت می‌ماند. کمال‌گرا بود، آرزوهای زیادی در سر داشت
-و همیشه برای رسیدن به خواسته‌هایش تلاش می‌کرد.
-</p>
-
-<h2>مسیر زندگی و آرزوهایش</h2>
-
-<p>
-محمدرضا در بهمن‌ماه ۱۳۸۸ وارد دانشگاه ارومیه شد و
-مسیر تازه‌ای را در زندگی آغاز کرد.
-</p>
-
-<p>
-یکی از آرزوهای مهمش راه‌اندازی یک فست‌فود بود؛ آرزویی
-که برای رسیدن به آن تلاش کرد و سرانجام در تاریخ
-۵ مرداد ۱۴۰۵ به آن رسید. نام فست‌فودش را «مارلیک» گذاشت؛
-نامی که برای او یادآور یکی از رویاهایی بود که به واقعیت تبدیل کرد.
-</p>
-
-<p>
-اما آرزوهای محمدرضا به همین‌جا ختم نمی‌شد. دوست داشت
-ورزشگاه بارسلونا و شهر بارسلون را از نزدیک ببیند،
-به اسپانیا سفر کند، ژاپن را بگردد و برای خودش و خانواده‌اش
-رفاه و آسایش بیشتری فراهم کند.
-</p>
-
-<h2>چیزهایی که دوستشان داشت</h2>
-
-<p>
-محمدرضا عاشق زندگی و تجربه کردن بود.
-غذا، فوتبال، فیلم، موسیقی، بازی‌های کامپیوتری، انیمه،
-لباس، سفر و خانه از علاقه‌مندی‌هایش بودند.
-طرفدار پرشور تیم بارسلونا بود و تماشای فوتبال و
-دنیای انیمه و بازی برایش لذت خاصی داشت.
-</p>
-
-<p>
-او عاشق گربه‌ها هم بود. سه گربه دوست‌داشتنی به نام‌های
-جسی، ماتئوس و تیله در خانه داشت. پیش از آن‌ها گربه دیگری
-به نام اِیمی هم داشت که با وجود رفتنش، وابستگی و علاقه
-محمدرضا به او همچنان بخشی از خاطراتش بود.
-</p>
-
-<h2>عشق و زندگی مشترک</h2>
-
-<p>
-فصل مهمی از زندگی محمدرضا با شروع زندگی مشترکمان شکل گرفت.
-ما در تاریخ ۲۵ بهمن ۱۳۹۷ عقد کردیم و در ۲۱ اسفند ۱۳۹۹
-زندگی مشترکمان را آغاز کردیم.
-</p>
-
-<p>
-او برای من فقط همسر نبود؛ رفیق، هم‌صحبت، همدل و همراهی بود
-که می‌شد با او خندید، دردودل کرد، برای آینده رویا ساخت
-و قدم به قدم مسیر زندگی را پیش رفت.
-</p>
-
-<h2>تقارن‌هایی که در خاطره ماندند</h2>
-
-<p>
-در زندگی محمدرضا، تاریخ‌هایی کنار هم قرار گرفتند که
-برای ما معنای خاصی پیدا کردند.
-روز خاکسپاری‌اش با تولد مادرش و روز میلاد حضرت مسیح
-هم‌زمان شد. هفتمین روز درگذشتش با تولد خودش و آغاز
-سال نو میلادی تقارن پیدا کرد. و عید اولش نیز با روز مبعث
-و تاریخ قمری عروسی‌مان هم‌زمان شد.
-</p>
-
-<p>
-او همیشه عاشق خاص بودن بود؛ حتی این هم‌زمانی‌های عجیب،
-حالا به بخشی از روایت و خاطرات زندگی‌اش تبدیل شده‌اند.
-</p>
-
-<h2>یادگاری از محمدرضا</h2>
-
-<p>
-محمدرضا پر از آرزو بود؛ آرزوهایی برای خودش، برای خانواده‌اش
-و برای زندگی‌ای که دوست داشت بسازد.
-بعضی از رویاهایش به واقعیت تبدیل شدند، بعضی دیگر در دلش
-باقی ماندند؛ اما چیزی که از او باقی مانده، فقط خاطرات نیست.
-مهربانی‌اش، خنده‌هایش، انرژی حضورش، وفاداری‌اش و رد محبتی
-که در دل آدم‌ها گذاشت، همچنان زنده‌اند.
-</p>
-
-<p>
-این صفحه، گوشه‌ای از زندگی مردی است که دوستش داشتیم
-و هنوز هم جای خالی‌اش را با تمام وجود احساس می‌کنیم.
-</p>
-
-<p style="text-align:center; color:#d7b76c;">
-محمدرضا، بعضی آدم‌ها از زندگی می‌روند،
-اما از قلب آدم‌ها هیچ‌وقت نمی‌روند.
-</p>
+    <div class="gold-line"></div>
+    <h1>محمدرضا شیرمحمدی</h1>
+    <p class="subtitle">
+      بعضی زندگی‌ها، حتی پس از پایان، ادامه دارند...
+    </p>
+    <div class="date">۱۱ دی ۱۳۷۱ — یاد و خاطره‌ای ماندگار</div>
+    <div class="gold-line"></div>
+    <div class="enter-text">برای دیدن دنیای خاطرات محمدرضا، پایین‌تر بروید ↓</div>
+  </div>
 </section>
 
-<hr>
+<main>
 
-<section>
-<h2>گالری عکس‌های محمدرضا</h2>
-<p>لحظه‌هایی از زندگی، خاطره‌ها و روزهایی که همیشه عزیز می‌مانند.</p>
+<div class="cards" id="mainCards">
 
-<div class="gallery" id="gallery"></div>
-</section>
+  <div class="card" onclick="openSection('biography')">
+    <div class="symbol">✦</div>
+    <h3>داستان زندگی</h3>
+    <p>از آغاز تا رویاها و خاطرات</p>
+  </div>
 
-<div class="lightbox" id="lightbox" onclick="closePhoto()">
-  <span class="close">&times;</span>
-  <img id="largePhoto" src="" alt="عکس محمدرضا">
+  <div class="card" onclick="openSection('gallery')">
+    <div class="symbol">▧</div>
+    <h3>قاب‌های خاطره</h3>
+    <p>از روزهایی که با تو گذشت...</p>
+  </div>
+
+  <div class="card" onclick="openSection('videos')">
+    <div class="symbol">▶</div>
+    <h3>لحظه‌های زنده</h3>
+    <p>لحظه‌هایی که هنوز زنده‌اند</p>
+  </div>
+
+  <div class="card" onclick="openSection('memories')">
+    <div class="symbol">♡</div>
+    <h3>حرف‌هایی از دل</h3>
+    <p>برای تو، با تمام دلتنگی</p>
+  </div>
+
 </div>
 
+<section class="section" id="biography">
+  <button class="back" onclick="showHome()">← بازگشت به صفحه اصلی</button>
+  <div class="section-heading">
+    <h2>داستان زندگی محمدرضا</h2>
+    <p>روایت مردی از جنس عشق، زندگی و آرزو</p>
+  </div>
+
+  <div class="bio">
+    <h3>آغاز یک زندگی</h3>
+    <p>
+      محمدرضا شیرمحمدی در ۱۱ دی ۱۳۷۱، ساعت ۹:۴۰ شب،
+      در شهر مشهد به دنیا آمد.
+      او انسانی مهربان، شوخ‌طبع، پرانرژی و اجتماعی بود.
+      حضورش در هر جمعی به چشم می‌آمد؛
+      بمب انرژی‌ای که می‌توانست حال آدم‌ها را بهتر کند.
+    </p>
+
+    <p>
+      اصول‌مدار، باوجدان و پایبند به انسانیت بود.
+      خانواده برایش جایگاه ویژه‌ای داشت.
+      وفاداری، دلسوزی و حمایت از عزیزانش
+      بخش مهمی از شخصیت او بود.
+      هر جا می‌توانست دست نیازمندی را می‌گرفت.
+    </p>
+
+    <p>
+      همدل، همراه و محرم دل بود.
+      آدم‌ها می‌توانستند رازهایشان را به او بسپارند
+      و مطمئن باشند که شنیده می‌شوند.
+      کمال‌گرا بود، به ظاهر و پوشش خود اهمیت می‌داد
+      و دوست داشت متفاوت و خاص باشد.
+    </p>
+
+    <h3>مسیر آرزوها</h3>
+    <p>
+      در بهمن ۱۳۸۸ وارد دانشگاه ارومیه شد
+      و مسیر تازه‌ای را در زندگی آغاز کرد.
+      او همیشه رویاهای زیادی در سر داشت
+      و برای رسیدن به آن‌ها تلاش می‌کرد.
+    </p>
+
+    <p>
+      یکی از آرزوهای بزرگش راه‌اندازی فست‌فود خودش بود؛
+      رویایی که در ۵ مرداد ۱۴۰۵ با افتتاح
+      فست‌فود «مارلیک» به حقیقت پیوست.
+    </p>
+
+    <p>
+      دوست داشت به اسپانیا سفر کند،
+      شهر بارسلونا و ورزشگاه تیم محبوبش را از نزدیک ببیند،
+      به ژاپن سفر کند و رفاه و آسایش بیشتری
+      برای خودش و خانواده‌اش فراهم کند.
+    </p>
+
+    <h3>چیزهایی که دوست داشت</h3>
+    <p>
+      غذا، فوتبال، فیلم، موسیقی، بازی‌های ویدئویی،
+      انیمه، لباس، سفر و خانه را دوست داشت.
+      طرفدار بارسلونا بود و گاهی دنیای بازی‌ها
+      و فیلم‌ها برایش پناهگاهی برای لذت بردن از زندگی بود.
+    </p>
+
+    <p>
+      گربه‌ها هم جای ویژه‌ای در قلبش داشتند:
+      جسی، ماتئوس و تیله که در خانه هستند،
+      و اِیمی که به او وابستگی زیادی داشت
+      و روزی از دسترسش دور شد.
+    </p>
+
+    <h3>عشق و همراهی</h3>
+    <p>
+      در ۲۵ بهمن ۱۳۹۷ پیمان زندگی مشترکشان را بستند
+      و در ۲۱ اسفند ۱۳۹۹ جشن ازدواجشان را برگزار کردند.
+      او فقط همسر نبود؛ دوست، هم‌صحبت،
+      همراه و محرم دل بود.
+    </p>
+
+    <h3>روزهایی که در خاطره ماندند</h3>
+    <p>
+      بعضی از تاریخ‌های زندگی محمدرضا
+      با روزهای خاص و معناداری گره خوردند.
+      روز خاکسپاری‌اش با تولد مادرش و میلاد حضرت مسیح
+      هم‌زمان شد.
+      مراسم هفتمش با روز تولد خودش و آغاز سال نو میلادی
+      مصادف بود.
+      و اولین عید پس از رفتنش با عید مبعث
+      و تاریخ قمری سالگرد ازدواجشان هم‌زمان شد.
+    </p>
+
+    <p class="ending">
+      محمدرضا، بعضی آدم‌ها از زندگی می‌روند،
+      اما از قلب آدم‌ها هیچ‌وقت نمی‌روند.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <button class="back" onclick="showHome()">← بازگشت به صفحه اصلی</button>
+  <div class="section-heading">
+    <h2>قاب‌های خاطره</h2>
+    <p>از روزهایی که با تو گذشت...</p>
+  </div>
+  <div class="gallery" id="galleryGrid"></div>
+</section>
+
+<section class="section" id="videos">
+  <button class="back" onclick="showHome()">← بازگشت به صفحه اصلی</button>
+  <div class="section-heading">
+    <h2>لحظه‌هایی که هنوز زنده‌اند</h2>
+    <p>صداها، تصویرها و لحظه‌هایی از زندگی</p>
+  </div>
+
+  <div class="videos">
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="video-01.mp4" type="video/mp4">
+      </video>
+      <p>خاطره شماره ۱</p>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="video-02.mp4" type="video/mp4">
+      </video>
+      <p>خاطره شماره ۲</p>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="video-03.mp4" type="video/mp4">
+      </video>
+      <p>خاطره شماره ۳</p>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="video-04.mp4" type="video/mp4">
+      </video>
+      <p>خاطره شماره ۴</p>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="video-05.mp4" type="video/mp4">
+      </video>
+      <p>خاطره شماره ۵</p>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata">
+        <source src="video-07.mp4" type="video/mp4">
+      </video>
+      <p>خاطره شماره ۶</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="memories">
+  <button class="back" onclick="showHome()">← بازگشت به صفحه اصلی</button>
+  <div class="section-heading">
+    <h2>حرف‌هایی از دل</h2>
+    <p>برای تو، با تمام دلتنگی</p>
+  </div>
+  <div class="bio">
+    <p style="text-align:center">
+      اینجا گوشه‌ای برای حرف‌هایی است که هنوز
+      در دل‌ها مانده‌اند؛
+      خاطره‌ها، نوشته‌ها و یادگاری‌هایی
+      که می‌توانند در کنار نام محمدرضا بمانند.
+    </p>
+    <p class="ending">یادت همیشه روشن است...</p>
+  </div>
+</section>
+
+</main>
+
 <footer>
-  به یاد محمدرضا شیرمحمدی
+  به یاد <span>محمدرضا شیرمحمدی</span>
   <br>
-  همیشه در قلب ما ❤️
+  با عشق، برای همیشه
 </footer>
 
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox" aria-label="بستن">×</button>
+  <button id="prevPhoto" aria-label="عکس قبلی">‹</button>
+  <img id="lightboxImage" src="" alt="عکس محمدرضا">
+  <button id="nextPhoto" aria-label="عکس بعدی">›</button>
+</div>
+
 <script>
-const gallery = document.getElementById("gallery");
+const home = document.getElementById('home');
+const cards = document.getElementById('mainCards');
+const sections = document.querySelectorAll('.section');
 
-for (let i = 1; i <= 69; i++) {
-  const number = String(i).padStart(2, "0");
-  const img = document.createElement("img");
+function showHome() {
+  sections.forEach(section => section.classList.remove('active'));
+  home.style.display = 'flex';
+  cards.style.display = 'grid';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-  img.alt = `خاطره شماره ${i}`;
-  img.loading = "lazy";
+function openSection(id) {
+  home.style.display = 'none';
+  cards.style.display = 'none';
+  sections.forEach(section => section.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-  const extensions = [
-    ".jpg",
-    ".JPG",
-    ".Jpg",
-    ".jpeg",
-    ".JPEG"
-  ];
+const galleryGrid = document.getElementById('galleryGrid');
+const extensions = ['jpg','JPG','Jpg','jpeg','JPEG'];
+const photoPaths = [];
 
-  let attempt = 0;
+for(let i=1;i<=89;i++) {
+  const number = String(i).padStart(2,'0');
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
 
-  function tryNext() {
-    if (attempt >= extensions.length) {
-      img.style.display = "none";
+  const img = document.createElement('img');
+  img.alt = 'خاطره شماره ' + i;
+  img.loading = 'lazy';
+
+  let extensionIndex = 0;
+  function tryExtension() {
+    if(extensionIndex >= extensions.length) {
+      item.style.display = 'none';
       return;
     }
-
-    img.src = `photo-${number}${extensions[attempt]}`;
-    attempt++;
+    img.src = 'photo-' + number + '.' + extensions[extensionIndex];
+    extensionIndex++;
   }
 
-  img.onerror = tryNext;
+  img.onerror = tryExtension;
+  tryExtension();
 
-  img.onclick = function() {
-    document.getElementById("largePhoto").src = this.src;
-    document.getElementById("lightbox").style.display = "flex";
-  };
+  const index = photoPaths.length;
+  photoPaths.push(img);
 
-  gallery.appendChild(img);
+  item.appendChild(img);
+  item.addEventListener('click', () => openPhoto(index));
+  galleryGrid.appendChild(item);
 }
 
-function closePhoto() {
-  document.getElementById("lightbox").style.display = "none";
+let currentPhoto = 0;
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+
+function openPhoto(index) {
+  currentPhoto = index;
+  lightboxImage.src = photoPaths[index].src;
+  lightbox.classList.add('show');
 }
+
+function changePhoto(direction) {
+  let next = currentPhoto + direction;
+  if(next < 0) next = photoPaths.length - 1;
+  if(next >= photoPaths.length) next = 0;
+  currentPhoto = next;
+  lightboxImage.src = photoPaths[currentPhoto].src;
+}
+
+document.getElementById('closeLightbox').onclick = () => {
+  lightbox.classList.remove('show');
+};
+
+document.getElementById('prevPhoto').onclick = () => changePhoto(-1);
+document.getElementById('nextPhoto').onclick = () => changePhoto(1);
+
+lightbox.addEventListener('click', e => {
+  if(e.target === lightbox) lightbox.classList.remove('show');
+});
+
+document.addEventListener('keydown', e => {
+  if(!lightbox.classList.contains('show')) return;
+  if(e.key === 'Escape') lightbox.classList.remove('show');
+  if(e.key === 'ArrowLeft') changePhoto(1);
+  if(e.key === 'ArrowRight') changePhoto(-1);
+});
 </script>
 
 </body>
