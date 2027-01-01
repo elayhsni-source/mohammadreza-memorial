@@ -84,11 +84,6 @@ p {
   border: 1px solid #8e7546;
   border-radius: 4px;
   cursor: pointer;
-  transition: transform .2s;
-}
-
-.gallery img:active {
-  transform: scale(.97);
 }
 
 .lightbox {
@@ -294,13 +289,30 @@ for (let i = 1; i <= 69; i++) {
   const number = String(i).padStart(2, "0");
   const img = document.createElement("img");
 
-  img.src = `photo-${number}.jpg`;
   img.alt = `خاطره شماره ${i}`;
   img.loading = "lazy";
 
-  img.onerror = function() {
-    this.style.display = "none";
-  };
+  const extensions = [
+    ".jpg",
+    ".JPG",
+    ".Jpg",
+    ".jpeg",
+    ".JPEG"
+  ];
+
+  let attempt = 0;
+
+  function tryNext() {
+    if (attempt >= extensions.length) {
+      img.style.display = "none";
+      return;
+    }
+
+    img.src = `photo-${number}${extensions[attempt]}`;
+    attempt++;
+  }
+
+  img.onerror = tryNext;
 
   img.onclick = function() {
     document.getElementById("largePhoto").src = this.src;
